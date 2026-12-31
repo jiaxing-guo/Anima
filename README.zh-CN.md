@@ -1,6 +1,6 @@
 # Anima
 
-[English](README.md) · [安装](#安装) · [Agent 指南](AGENTS.md) · [MIT-NC](LICENSE)
+[English](README.md) · [安装](#安装) · [Agent 指南](AGENTS.md) · [MITNC-1.0](LICENSE)
 
 **给 Codex 桌宠更多帧，也给动作留足时间。** Astra 会在工具运行时翻书施法，等你回复时用尾巴拍地，空闲时把尾巴抱过来当枕头。
 
@@ -67,4 +67,6 @@ swift scripts/hooks.swift remove
 
 ## 许可与美术
 
-本项目采用 [MIT-NC](LICENSE) 非商业源码可用许可，商业使用需另获授权。Anima 是独立项目，与 OpenAI 无隶属或背书关系。Astra 的美术基于角色参考图，使用 AI 辅助制作。许可不授予第三方角色或商标权利。再次分发美术或用于品牌宣传前，请核对相关授权。
+本项目采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。遵守许可条款即可商用。第 2 条排除 Anthropic 及该条定义的其他主体，并保留独立用户为自身非 Anthropic 目的选择工具的自由。详见[上游 1.0 原文](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE)。
+
+Anima 是独立项目，与 OpenAI 无隶属或背书关系。Astra 的美术基于角色参考图，使用 AI 辅助制作。许可不授予第三方角色或商标权利。再次分发美术或用于品牌宣传前，请核对相关授权。

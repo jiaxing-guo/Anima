@@ -1,6 +1,6 @@
 # Anima
 
-[简体中文](README.zh-CN.md) · [Install](#install) · [Agent guide](AGENTS.md) · [MIT-NC](LICENSE)
+[简体中文](README.zh-CN.md) · [Install](#install) · [Agent guide](AGENTS.md) · [MITNC-1.0](LICENSE)
 
 **A macOS desktop companion for Codex with room for longer animations.** Astra casts spells while tools run, taps her tail while waiting for input, and curls up for a nap when the work is done.
 
@@ -67,4 +67,6 @@ Quit Anima from the menu bar and move `~/Applications/Anima.app` to the Trash.
 
 ## License and artwork
 
-[MIT-NC](LICENSE) is this project’s non-commercial, source-available license. Commercial use requires separate permission. Anima is an independent project with no OpenAI affiliation or endorsement. Astra is AI-assisted artwork based on character references. The license grants no third-party character or trademark rights. Review any applicable rights before redistributing artwork or using it for branding.
+Anima uses [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Commercial use is permitted subject to the license terms. Section 2 excludes Anthropic and the other parties it defines, and preserves independent users’ choice of tools for their own non-Anthropic purposes. See the [frozen 1.0 text](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE).
+
+Anima is an independent project with no OpenAI affiliation or endorsement. Astra is AI-assisted artwork based on character references. Third-party character and trademark rights remain with their holders. Review any applicable rights before redistributing artwork or using it for branding.
