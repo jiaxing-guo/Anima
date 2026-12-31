@@ -1,72 +1,123 @@
-# Anima
+<h1 align="center">Anima</h1>
+<p align="center">
+  <strong>A little dragon for your Mac who knows when Codex needs you.</strong>
+</p>
+<p align="center">
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#follow-codex">Follow Codex</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="AGENTS.md">Agent guide</a>
+</p>
 
-[简体中文](README.zh-CN.md) · [Install](#install) · [Agent guide](AGENTS.md) · [MITNC-1.0](LICENSE)
+<p align="center">
+  <img src="docs/flight.webp" width="760" alt="Astra lifts off, turns in midair and lands back where she started">
+  <br>
+  <sub>One round trip · 297 frames · 11.88 seconds</sub>
+</p>
 
-**A macOS desktop companion for Codex with room for longer animations.** Astra casts spells while tools run, taps her tail while waiting for input, and curls up for a nap when the work is done.
+**Meet Astra.** Leave Codex working in another window and she’ll cast spells over a book. When she folds her arms and taps her tail, right-click her and choose **Open linked thread** to see what needs your attention.
 
-![Astra takes off, banks through a midair turn and lands](docs/flight.webp)
+We wanted a dragon who could turn around **without landing first**. The Codex V2 pet format gives each standard action 4–8 frames. Anima runs its own transparent macOS window, so a wingbeat, a turn and a soft landing can each take as long as they need. It plays at **25 fps** without patching Codex.
 
-Codex’s V2 pet sheet gives each standard action 4–8 frames. Anima reads local activity and draws its own transparent window. Each clip has its own timeline at **25 fps**. The flight above runs for **297 frames** (11.88 seconds), including takeoff, a midair turn and landing. Codex stays untouched.
+## Quick start
 
-| Spellcasting · 110 frames | A little thunder · 144 frames | Nap and wake-up · 260 frames |
-|:---:|:---:|:---:|
-| ![A spell rises from a book](docs/spell.webp) | ![A cloud startles Astra](docs/error.webp) | ![Astra uses her tail as a pillow](docs/sleep.webp) |
-
-The included Astra character has **10 clips, 1,680 transparent frames and 16 pointer directions**. Frame counts include timed holds and secondary motion. Previews use a dark background for contrast. The desktop window is transparent.
-
-## Install
-
-Requires an **Apple silicon Mac running macOS 14 or later** and Xcode Command Line Tools. If needed, run `xcode-select --install` once and finish the macOS installer. Download and extract the repository, or clone it. In the repository root run
+**Apple silicon · macOS 14+ · Xcode Command Line Tools**
 
 ```sh
+git clone --depth 1 https://github.com/jiaxing-guo/Anima.git
+cd Anima
 ./install.sh
 ```
 
-This builds, signs locally, installs to `~/Applications/Anima.app` and launches Anima. No sudo, API key, package manager or server is required. Look for Astra near the lower right corner and a moon in the menu bar. No Dock icon or login item is added. The app works without Codex.
+If Git or Swift is missing, run `xcode-select --install` first. Already [downloaded the ZIP](https://github.com/jiaxing-guo/Anima/archive/refs/heads/main.zip)? Unpack it, open Terminal in the extracted folder and run `./install.sh`.
 
-To update, quit Anima and rerun the installer. For a build only, run `./build.sh`. To run the full test suite in a logged-in graphical session, use `./build.sh --test`.
+The script builds, signs locally and launches `~/Applications/Anima.app`. Look for Astra in the lower-right corner and the **moon in the menu bar**. Anima adds no Dock icon or login item. It needs no API key or administrator password, and you can play with Astra even without Codex.
 
-## Interact
+**Try it now** · Double-click Astra to jump, then right-click → **Play animation → Fly**.
 
-| Gesture | Result |
+## A day with Astra
+
+| Running a tool | Something went wrong | Two quiet minutes |
+|:---:|:---:|:---:|
+| ![Astra traces a spell above an open book](docs/spell.webp) | ![Her own cloud zaps her horn](docs/error.webp) | ![Astra curls up around her tail and wakes up](docs/sleep.webp) |
+| She turns the page. | She pretends that never happened. | Her cloud naps between her horns. |
+
+The dark backdrop is just for these previews. On your desktop, only Astra and her cloud are visible.
+
+| Try this | What happens |
 |---|---|
-| Click / double-click / drag | Wave / jump / reposition |
-| Move within the pet window / hover over her forehead | Look toward the pointer / close her eyes |
-| Right-click Astra or click the menu bar moon | Play any clip, resize, hide, reset position or quit |
-| Open linked thread | Open the associated Codex thread when one is available |
+| Click, double-click or drag | She waves, jumps or moves to a spot she’ll remember. |
+| Move the pointer around her while she’s idle | She looks in 16 directions. Rest it on her forehead for a head pat. |
+| Right-click her or click the moon | Play any of the 10 clips, resize her, hide her or reset her position. |
+| Turn off **Fly when idle** | She stays close. You can still send her flying from the menu. |
 
-While idle, Astra rotates through waving, thinking and flying. After two minutes she can sleep. Long tasks occasionally prompt a different gesture. The first menu line shows the animation and the second shows the activity signal. An ambient review gesture alone does not mean a review is running. Toggle automatic flight, gestures, pointer interaction and sleep separately.
+## Follow Codex
 
-## Codex integration
+**Follow Codex** is on by default. Anima reads local session events. No hook setup is needed to get started.
 
-**Follow Codex** is on by default. Anima watches local session writes and reads recent events. It can infer work, thinking, review, waiting, error and completion. A completed turn can trigger a jump. Interruptions do not count as completions. Concurrent tasks prioritize waiting for input. The selected session may differ from the foreground window.
+- **Thinking or working** · Astra rests her chin on her hand, casts spells or inspects a scroll. On long tasks she occasionally switches things up.
+- **Waiting** · A thread that needs input takes priority, even if it’s in another window. **Open linked thread** takes you there when a link is available.
+- **Done** · A completed turn can earn a little jump. Interrupted turns don’t, and celebrations have an 18-second cooldown.
 
-**Optional hooks** provide direct signals for prompt submission, tool start and finish, permission requests, turn completion and interruption. After installing the app, run
+> [!TIP]
+> Is she reading a scroll while Codex is still coding? The first menu line shows the animation. The second shows the signal Anima received. Check the second line for task status.
+
+<details>
+<summary><strong>Optional · Get events directly from Codex Hooks</strong></summary>
+
+After installing Anima, run this in the repository root.
 
 ```sh
 swift scripts/hooks.swift install
 ```
 
-Open `/hooks` in the Codex CLI, inspect the six commands pointing to `$HOME/Applications/Anima.app/Contents/MacOS/AnimaEvent`, and trust them if you agree. Start a new task. Check **Last hook** in Anima’s menu. The installer preserves unrelated entries and backs up an existing hooks file before editing it. [Codex hooks documentation](https://developers.openai.com/codex/hooks/)
+1. In the Codex CLI, open `/hooks`. Review the six entries that run `$HOME/Applications/Anima.app/Contents/MacOS/AnimaEvent`. Trust them only if you approve the command.
+2. Start a new task and open the moon menu. **Last hook** shows when Anima last received an event.
+3. If the timestamp is missing, check that **Follow Codex** is on and the entries are enabled and trusted.
 
-### Local data and limitations
+The [setup script](scripts/hooks.swift) backs up an existing `$CODEX_HOME/hooks.json` (default `~/.codex/hooks.json`) and preserves unrelated entries. It registers prompt submission, tool start and finish, permission requests, stop and interrupt. See [Codex Hooks](https://developers.openai.com/codex/hooks/).
 
-- The app uses macOS file notifications and a 15-second reconciliation timer. It reads the index at `~/.codex/state_5.sqlite` and up to the last 256 KiB of changed logs in `~/.codex/sessions` for up to 12 recent unarchived threads updated within 15 minutes. Other profiles and storage layouts may need changes. Short or missing events can be missed.
-- Anima stores preferences and window position. It does not save conversations, upload events or make model requests. Codex supplies JSON to the optional helper, which passes only a session UUID, event name and animation state to the desktop app. No commands or approvals are issued.
-- Turn off **Follow Codex** to stop the listener and local reads. Hiding the pet only hides the window. To stop Codex from invoking the helper, remove the hooks below.
+</details>
 
-## Remove
+## Privacy
 
-If you enabled hooks, run this from the repository **before deleting the app** to remove Anima’s entries from `$CODEX_HOME/hooks.json` (default `~/.codex/hooks.json`).
+Anima runs locally. It stores preferences and window position, makes no model requests and uploads no conversation data. **Turn off Follow Codex** to stop local reads and event reception. Hiding the window leaves the connection active.
+
+<details>
+<summary>Exactly what does Anima read?</summary>
+
+- The [session reader](Sources/Activity.swift) opens `~/.codex/state_5.sqlite` read-only. It checks up to 12 unarchived threads updated in the last 15 minutes and reads at most the last 256 KiB of each changed log in `~/.codex/sessions`. It extracts event types, tool names and message phases without saving the conversation.
+- [File notifications](Sources/Watch.swift) trigger updates. A 15-second check catches missed changes. Brief events, custom storage locations and changes to Codex’s local format can affect detection.
+- The optional [helper](Sources/Helper.swift) receives hook JSON from Codex. It sends only the session UUID, event name and animation state to Anima. It cannot approve a tool request. Remove the hooks to stop Codex launching the helper.
+
+</details>
+
+## Update or remove
+
+**Update** · Quit Anima from the moon menu. In a Git checkout, run `git pull --ff-only` and then `./install.sh`. For ZIP installs, run the installer from a fresh download.
+
+**Uninstall** · If you enabled hooks, remove them first from the repository root.
 
 ```sh
 swift scripts/hooks.swift remove
 ```
 
-Quit Anima from the menu bar and move `~/Applications/Anima.app` to the Trash.
+Quit Anima and move `~/Applications/Anima.app` to the Trash.
+
+## Build and contribute
+
+Anima uses Swift and AppKit. The [renderer](Sources/Desktop.swift) plays **1,680 transparent PNG frames** across 10 clips, including held poses and secondary motion. The [scheduler](Sources/Behavior.swift) decides when to play them.
+
+| Command | Result |
+|---|---|
+| `./build.sh` | Build and locally sign `build/Anima.app` without installing. |
+| `./build.sh --test` | Test events, hooks, playback and gestures in a logged-in Mac desktop session. |
+
+See [AGENTS.md](AGENTS.md) for the source map, asset layout and test conventions. [Report a bug](https://github.com/jiaxing-guo/Anima/issues/new) with your macOS version, the action you expected and what you saw. Please leave out private session logs.
 
 ## License and artwork
 
-Anima uses [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Commercial use is permitted subject to the license terms. Section 2 excludes Anthropic and the other parties it defines, and preserves independent users’ choice of tools for their own non-Anthropic purposes. See the [frozen 1.0 text](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE).
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE) permits commercial use subject to its terms. Section 2 excludes Anthropic and other defined parties. It preserves independent users’ choice of tools for their own non-Anthropic purposes. [Original license text](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE)
 
-Anima is an independent project with no OpenAI affiliation or endorsement. Astra is AI-assisted artwork based on character references. Third-party character and trademark rights remain with their holders. Review any applicable rights before redistributing artwork or using it for branding.
+Anima is independent of OpenAI. Astra’s artwork was made with AI assistance from character references. Third-party character and trademark rights remain with their holders. Check those rights before redistributing artwork or using it for branding.
